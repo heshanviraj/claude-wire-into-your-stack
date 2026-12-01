@@ -38,7 +38,7 @@ On your branch of the repo:
  
 #### 1. Connect a server the project can use
  
-Pick a server that genuinely helps work on *this* repo — a fetch server for pulling in API references, a filesystem server pointed at a docs folder, or another from Unit 5. Prefer a credential-free one, but feel free to make your own research with Claude. Connect it at **project scope** so it lands in a committed `.mcp.json`. Then add one permission rule to `.claude/settings.json` under `permissions.allow` that scopes what it may do: allow the read-only tools you'll actually use (for example `mcp__fetch__fetch`), rather than blanket-allowing the server. Finish by using it once on a real task, so you've seen it work, not just connected it.
+Pick a server that genuinely helps work on *this* repo — a fetch server for pulling in API references, a filesystem server pointed at a docs folder, or another from Unit 5. Prefer a credential-free one, but feel free to do your own research with Claude. Connect it at **project scope** so it lands in a committed `.mcp.json`. Then add one permission rule to `.claude/settings.json` under `permissions.allow` that scopes what it may do: allow the read-only tools you'll actually use (for example `mcp__fetch__fetch`), rather than blanket-allowing the server. Finish by using it once on a real task, so you've seen it work, not just connected it.
  
 If the server you choose needs a key, keep the secret out of `.mcp.json` — reference it as `${VAR}` and set the variable in your environment.
  
