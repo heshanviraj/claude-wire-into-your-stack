@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // PostToolUse hook: after Claude edits or writes a JavaScript file that `npm run lint`
 // covers, run `eslint --fix` on it. Fixable problems are fixed in place. Any errors that
-// remain are reported back to Claude (exit code 2) so it corrects them before moving on.
+// remain are reported to Claude (exit code 2). This runs after the edit, so it reports
+// errors but cannot block the edit or make sure they are fixed.
 //
 // Exit codes: 0 = nothing to do or the file is clean; 1 = the hook itself could not run
 // (shown to the user, does not block); 2 = lint errors remain (stderr goes to Claude).
@@ -72,7 +73,7 @@ function main() {
   if (result.status === 1) {
     process.stderr.write(
       `ESLint found errors in ${relativePath} that --fix could not fix. ` +
-        `Fix them before continuing:\n${output}\n`,
+        `Please fix them:\n${output}\n`,
     );
     return 2;
   }
